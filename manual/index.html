@@ -1364,6 +1364,11 @@ Sim Kit → Offline Transport</strong> to the NetworkManager GameObject
 and select it as the TransportManager’s <strong>Transport</strong>.
 Hosting works as usual; joining is turned off
 (<code>CoopNetwork.IsOffline</code> is true).</li>
+<li>In a browser, Esc frees the mouse without the game seeing the key;
+the kit then opens the pause menu. Browsers refuse to grab the mouse
+again for about a second after that: in your own web page, ignore that
+“Pointer lock” SecurityError (see the demo page on the kit’s website for
+the 8 lines).</li>
 <li><strong>Online play in a browser</strong> needs a WebSocket
 transport (for example Bayou) and a server that is not a browser. The
 Web build step leaves any transport that is not Tugboat as it is.</li>

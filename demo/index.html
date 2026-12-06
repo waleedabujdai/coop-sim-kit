@@ -46,6 +46,17 @@ button{font-family:Poppins,sans-serif;font-weight:600;border:2px solid var(--ink
   <p id="mobile" class="note">This demo needs a keyboard and mouse (or a gamepad). Please open it on a computer.</p>
   <p class="note">This web version plays alone: browsers cannot host a network game. The kit itself is built for 2–6 players on FishNet — host, join from the menu or by address, late join. Saving in the browser uses its local storage.</p>
 </main>
+<script>
+  // Browsers refuse to grab the mouse again for about a second after Esc freed it.
+  // That refusal is harmless (the next click grabs it), so do not let it show as an error.
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    if (r && r.name === 'SecurityError' && /pointer lock/i.test(r.message || '')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+</script>
 <script src="Build/WebDemo.loader.js"></script>
 <script>
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById('mobile').style.display = 'block';
