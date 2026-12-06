@@ -1372,10 +1372,11 @@ the 8 lines).</li>
 <li><strong>Online play in a browser</strong> needs a WebSocket
 transport (for example Bayou) and a server that is not a browser. The
 Web build step leaves any transport that is not Tugboat as it is.</li>
-<li>If you build for Web without switching the editor to Web first, copy
-FishNet’s scripting defines (<code>FISHNET;FISHNET_V4</code>) to the Web
-platform in Player Settings, or switch platform once so FishNet adds
-them.</li>
+<li>Switch the editor to the Web platform (File → Build Profiles → Web →
+Switch Platform) before you build. A Web build made while the editor is
+on another platform can miss shader variants (the scene then shows only
+the sky) and FishNet’s scripting defines
+(<code>FISHNET;FISHNET_V4</code>).</li>
 </ul>
 <h3 id="rebuild-the-demo-scenes">9.10 Rebuild the demo scenes</h3>
 <p><strong>Tools → Co-op Sim Kit → Build Store Demo / Build Restaurant
