@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-op Sim Kit — Multiplayer store & restaurant template for Unity</title>
+<meta name="description" content="A code-first Unity template for co-op simulator games on FishNet: 2–6 players, AI customers, staff, levels, two playable demos.">
+<meta property="og:title" content="Co-op Sim Kit for Unity">
+<meta property="og:description" content="Multiplayer store & restaurant template on FishNet. Two playable demos, clean server-authoritative code.">
+<meta property="og:image" content="https://waleedabujdai.github.io/coop-sim-kit/assets/social.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/icon.png" alt="">Co-op Sim Kit</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#shots">Screenshots</a>
+    <a href="manual/">Manual</a>
+    <a href="#support">Support</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">Unity 6.3+ · URP · FishNet 4</p>
+    <h1>Make a co-op shop game your friends want to play together.</h1>
+    <p class="lead">A code-first Unity template for simulator games where 2–6 players run a place together: a supermarket, a restaurant, a café, a workshop. Networked, tested, and easy to extend.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#get">Get the kit</a>
+      <a class="btn" href="manual/">Read the manual</a>
+    </div>
+  </div>
+  <div class="hero-video">
+    <video controls preload="metadata" poster="assets/trailer_poster.jpg" playsinline>
+      <source src="assets/trailer.mp4" type="video/mp4">
+    </video>
+    <p class="note">All footage is recorded in the two included demos.</p>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <h2>What you get</h2>
+  <div class="grid">
+    <article>
+      <h3>Two playable demos</h3>
+      <p><b>Restaurant:</b> take ingredients, cook (and burn), chop, assemble, brew coffee, use the pass, serve seated customers for tips.</p>
+      <p><b>Store:</b> order stock, carry boxes, fill shelves, set prices, scan products, take cash and give change.</p>
+    </article>
+    <article>
+      <h3>Run a business</h3>
+      <p>Levels and XP that unlock products, dishes, staff and new rooms. Cashiers, cleaners and waiters with daily wages. Rent, a bank loan, rating and an end-of-day summary.</p>
+    </article>
+    <article>
+      <h3>Co-op that works</h3>
+      <p>The host decides, clients ask. Games on the same network show up in the menu, players can join late, and everyone returns to the menu cleanly when the host leaves. Stress-tested with 4 players and 20 customers for 30 minutes.</p>
+    </article>
+    <article>
+      <h3>Easy to extend</h3>
+      <p>Products and recipes are ScriptableObjects. A new station is one small class with no network code. Build your own layout from kit parts, then "Check My Scene" finds and fixes setup mistakes.</p>
+    </article>
+    <article>
+      <h3>Looks and feels finished</h3>
+      <p>Animated characters (use your own Humanoid models with no code), CC0 models, sound library, music, particle effects, HUD icons, post-processing look.</p>
+    </article>
+    <article>
+      <h3>Any controller</h3>
+      <p>Keyboard and mouse or gamepad (Xbox, PlayStation and others). Button prompts change with the device in use. Optional player roles like Chef and Server.</p>
+    </article>
+  </div>
+</section>
+
+<section class="code">
+  <div>
+    <h2>Your own station in one small class</h2>
+    <p>No RPCs and no sync code. <code>GetPrompt</code> runs on the player's machine, <code>ServerInteract</code> on the host. The kit sends the action and checks the player can reach it.</p>
+    <a class="btn" href="manual/#make-your-own-interactable">See how in the manual</a>
+  </div>
+<pre><code><span class="k">using</span> CoopSimKit;
+
+<span class="k">public class</span> <span class="t">TipJar</span> : Interactable
+{
+    <span class="k">public override string</span> <span class="f">GetPrompt</span>(CoopPlayer player) =&gt; <span class="s">"[E] Take the tips"</span>;
+
+    <span class="k">public override void</span> <span class="f">ServerInteract</span>(CoopPlayer player,
+                                        InteractionType type, <span class="k">int</span> argument)
+    {
+        <span class="k">if</span> (type == InteractionType.Primary)
+            Game.ServerEarn(<span class="n">500</span>); <span class="c">// $5.00</span>
+    }
+}</code></pre>
+</section>
+
+<section id="shots" class="shots">
+  <h2>Screenshots</h2>
+  <div class="gallery">
+    <a href="assets/shots/01_r01_overview.jpg"><img loading="lazy" src="assets/shots/01_r01_overview_s.jpg" alt="Restaurant demo seen from above"></a>
+    <a href="assets/shots/02_r03_stove.jpg"><img loading="lazy" src="assets/shots/02_r03_stove_s.jpg" alt="A player cooking at the stove"></a>
+    <a href="assets/shots/03_r09_dining2.jpg"><img loading="lazy" src="assets/shots/03_r09_dining2_s.jpg" alt="Customers in the dining room"></a>
+    <a href="assets/shots/04_r08_firstperson.jpg"><img loading="lazy" src="assets/shots/04_r08_firstperson_s.jpg" alt="First-person view"></a>
+    <a href="assets/shots/05_r05_server.jpg"><img loading="lazy" src="assets/shots/05_r05_server_s.jpg" alt="Serving customers"></a>
+    <a href="assets/shots/06_s01_overview.jpg"><img loading="lazy" src="assets/shots/06_s01_overview_s.jpg" alt="Store demo seen from above"></a>
+    <a href="assets/shots/07_s04_aisles.jpg"><img loading="lazy" src="assets/shots/07_s04_aisles_s.jpg" alt="Checkout in the store"></a>
+    <a href="assets/shots/08_s08_aisles2.jpg"><img loading="lazy" src="assets/shots/08_s08_aisles2_s.jpg" alt="Customers shopping"></a>
+    <a href="assets/shots/09_r11_top.jpg"><img loading="lazy" src="assets/shots/09_r11_top_s.jpg" alt="Restaurant layout from the top"></a>
+  </div>
+</section>
+
+<section id="get" class="get">
+  <h2>Get the kit</h2>
+  <p>Co-op Sim Kit 2.0 is coming to the Unity Asset Store and Fab. The store links will appear here.</p>
+  <p class="req"><b>Requires:</b> Unity 6.3 LTS or newer, URP, and <a href="https://assetstore.unity.com/packages/tools/network/fish-net-networking-evolved-207815">FishNet 4</a> (free, not included).</p>
+</section>
+
+<section id="support" class="support">
+  <h2>Support</h2>
+  <p>Questions, bugs or ideas: open an issue on <a href="https://github.com/waleedabujdai/coop-sim-kit/issues">GitHub</a>. I try to answer within a day.</p>
+  <p>Start with the <a href="manual/">online manual</a>: setup, every system, "how to" guides and troubleshooting.</p>
+</section>
+
+<footer>
+  <p>Co-op Sim Kit · made by Waleed Abujdai · Third-party models and sounds are CC0 by KayKit and Kenney.</p>
+  <p class="small">Unity is a trademark of Unity Technologies. FishNet is made by FirstGearGames. This site is not made by either.</p>
+</footer>
+</body>
+</html>

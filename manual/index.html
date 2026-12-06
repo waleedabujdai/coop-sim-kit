@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-op Sim Kit — Manual</title>
+<meta name="description" content="Online manual for Co-op Sim Kit: setup, every system, how-to guides and troubleshooting.">
+<link rel="icon" href="../assets/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  { color: #cccccc; background-color: #303030; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ffcfaf; } /* Alert */
+code span.an { color: #7f9f7f; font-weight: bold; } /* Annotation */
+code span.at { } /* Attribute */
+code span.bn { color: #dca3a3; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #f0dfaf; } /* ControlFlow */
+code span.ch { color: #dca3a3; } /* Char */
+code span.cn { color: #dca3a3; font-weight: bold; } /* Constant */
+code span.co { color: #7f9f7f; } /* Comment */
+code span.cv { color: #7f9f7f; font-weight: bold; } /* CommentVar */
+code span.do { color: #7f9f7f; } /* Documentation */
+code span.dt { color: #dfdfbf; } /* DataType */
+code span.dv { color: #dcdccc; } /* DecVal */
+code span.er { color: #c3bf9f; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #c0bed1; } /* Float */
+code span.fu { color: #efef8f; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #7f9f7f; font-weight: bold; } /* Information */
+code span.kw { color: #f0dfaf; } /* Keyword */
+code span.op { color: #f0efd0; } /* Operator */
+code span.ot { color: #efef8f; } /* Other */
+code span.pp { color: #ffcfaf; font-weight: bold; } /* Preprocessor */
+code span.sc { color: #dca3a3; } /* SpecialChar */
+code span.ss { color: #cc9393; } /* SpecialString */
+code span.st { color: #cc9393; } /* String */
+code span.va { } /* Variable */
+code span.vs { color: #cc9393; } /* VerbatimString */
+code span.wa { color: #7f9f7f; font-weight: bold; } /* Warning */</style>
+<link rel="stylesheet" href="manual.css">
+</head><body>
+<div class="bar"><a href="../"><img src="../assets/icon.png" alt="">Co-op Sim Kit</a><a href="../CoopSimKit_Manual.pdf">PDF</a></div>
+<div class="wrap"><nav id="TOC"><ul>
+<li><a href="#co-op-sim-kit-manual" id="toc-co-op-sim-kit-manual">Co-op
+Sim Kit — Manual</a>
+<ul>
+<li><a href="#what-this-kit-is" id="toc-what-this-kit-is">1. What this
+kit is</a></li>
+<li><a href="#requirements" id="toc-requirements">2.
+Requirements</a></li>
+<li><a href="#installation" id="toc-installation">3. Installation</a>
+<ul>
+<li><a href="#after-importing" id="toc-after-importing">After
+importing</a></li>
+</ul></li>
+<li><a href="#quick-start" id="toc-quick-start">4. Quick start</a>
+<ul>
+<li><a href="#playing-co-op-on-one-computer"
+id="toc-playing-co-op-on-one-computer">Playing co-op on one
+computer</a></li>
+<li><a href="#playing-on-the-same-network-lan-wi-fi"
+id="toc-playing-on-the-same-network-lan-wi-fi">Playing on the same
+network (LAN / Wi-Fi)</a></li>
+<li><a href="#joining-later-and-leaving"
+id="toc-joining-later-and-leaving">Joining later and leaving</a></li>
+<li><a href="#playing-over-the-internet"
+id="toc-playing-over-the-internet">Playing over the internet</a></li>
+</ul></li>
+<li><a href="#controls" id="toc-controls">5. Controls</a></li>
+<li><a href="#how-the-demos-play" id="toc-how-the-demos-play">6. How the
+demos play</a>
+<ul>
+<li><a href="#store" id="toc-store">Store</a></li>
+<li><a href="#restaurant" id="toc-restaurant">Restaurant</a></li>
+<li><a href="#running-the-business-both-demos"
+id="toc-running-the-business-both-demos">Running the business (both
+demos)</a></li>
+</ul></li>
+<li><a href="#b.-build-your-own-shop"
+id="toc-b.-build-your-own-shop">6b. Build your own shop</a></li>
+<li><a href="#c.-make-your-own-menu-or-steam-only-or-a-lobby"
+id="toc-c.-make-your-own-menu-or-steam-only-or-a-lobby">6c. Make your
+own menu (or Steam-only, or a lobby)</a></li>
+<li><a href="#architecture" id="toc-architecture">7. Architecture</a>
+<ul>
+<li><a href="#server-decides-clients-ask"
+id="toc-server-decides-clients-ask">7.1 Server decides, clients
+ask</a></li>
+<li><a href="#who-moves-what" id="toc-who-moves-what">7.2 Who moves
+what</a></li>
+<li><a href="#data-not-code" id="toc-data-not-code">7.3 Data, not
+code</a></li>
+<li><a href="#one-prefab-for-all-items"
+id="toc-one-prefab-for-all-items">7.4 One prefab for all items</a></li>
+<li><a href="#customers" id="toc-customers">7.5 Customers</a></li>
+</ul></li>
+<li><a href="#script-reference" id="toc-script-reference">8. Script
+reference</a>
+<ul>
+<li><a href="#main-server-api-coopgamemanager.instance"
+id="toc-main-server-api-coopgamemanager.instance">Main server API
+(<code>CoopGameManager.Instance</code>)</a></li>
+</ul></li>
+<li><a href="#how-to" id="toc-how-to">9. How to …</a>
+<ul>
+<li><a href="#add-a-product-store" id="toc-add-a-product-store">9.1 Add
+a product (Store)</a></li>
+<li><a href="#add-a-dish-or-recipe-restaurant"
+id="toc-add-a-dish-or-recipe-restaurant">9.2 Add a dish or recipe
+(Restaurant)</a></li>
+<li><a href="#make-your-own-interactable"
+id="toc-make-your-own-interactable">9.3 Make your own
+interactable</a></li>
+<li><a href="#make-your-own-customer"
+id="toc-make-your-own-customer">9.4 Make your own customer</a></li>
+<li><a href="#use-your-own-models" id="toc-use-your-own-models">9.5 Use
+your own models</a></li>
+<li><a href="#use-your-own-characters-players-customers-staff"
+id="toc-use-your-own-characters-players-customers-staff">9.6 Use your
+own characters (players, customers, staff)</a></li>
+<li><a href="#b-sounds-and-music" id="toc-b-sounds-and-music">9.6b
+Sounds and music</a></li>
+<li><a href="#c-level-models" id="toc-c-level-models">9.6c Level
+models</a></li>
+<li><a href="#d-staff-place-workers-and-make-your-own-job"
+id="toc-d-staff-place-workers-and-make-your-own-job">9.6d Staff: place
+workers and make your own job</a></li>
+<li><a href="#e-player-roles-optional"
+id="toc-e-player-roles-optional">9.6e Player roles (optional)</a></li>
+<li><a href="#f-look-effects-lighting-and-hud-icons"
+id="toc-f-look-effects-lighting-and-hud-icons">9.6f Look: effects,
+lighting and HUD icons</a></li>
+<li><a href="#change-keys" id="toc-change-keys">9.7 Change keys</a></li>
+<li><a href="#saving" id="toc-saving">9.8 Saving</a></li>
+<li><a href="#steam-or-relay" id="toc-steam-or-relay">9.9 Steam or
+relay</a></li>
+<li><a href="#rebuild-the-demo-scenes"
+id="toc-rebuild-the-demo-scenes">9.10 Rebuild the demo scenes</a></li>
+<li><a href="#tune-the-game" id="toc-tune-the-game">9.11 Tune the
+game</a></li>
+</ul></li>
+<li><a href="#troubleshooting" id="toc-troubleshooting">10.
+Troubleshooting</a></li>
+<li><a href="#limits" id="toc-limits">11. Limits</a></li>
+<li><a href="#third-party-software" id="toc-third-party-software">12.
+Third-party software</a></li>
+<li><a href="#changelog" id="toc-changelog">13. Changelog</a></li>
+</ul></li>
+</ul></nav><main><h1 id="co-op-sim-kit-manual">Co-op Sim Kit —
+Manual</h1>
+<p>Version 2.0.0 · Unity 6.3 LTS or newer · FishNet 4.x</p>
+<hr />
+<h2 id="what-this-kit-is">1. What this kit is</h2>
+<p>Co-op Sim Kit is a code-first template for <strong>co-op simulator
+games</strong>: a supermarket, a restaurant, a café, a workshop — any
+game where a few friends run a place together.</p>
+<p>You get:</p>
+<ul>
+<li>A <strong>shared core</strong>: networked first-person players,
+carrying, throwing, money, day/night clock, rating, AI customers,
+saving, and a simple UI.</li>
+<li>A <strong>Store demo</strong>: order stock, fill shelves, set
+prices, scan products at the till.</li>
+<li>A <strong>Restaurant demo</strong>: take ingredients, cook, chop,
+assemble dishes, serve seated customers.</li>
+<li><strong>Business systems</strong> in both demos: levels and unlocks,
+cash and change, litter and cleaning, hired staff, shop expansions,
+rent, wages and a bank loan, and a shop name and colors.</li>
+<li><strong>Animated characters</strong> for players, customers and
+staff — and an easy way to use <strong>your own characters</strong>:
+drop in a Humanoid model, no code needed. Players pick their character
+in the menu.</li>
+<li><strong>Demo builders</strong> that rebuild both scenes from code in
+one click (Tools → Co-op Sim Kit).</li>
+</ul>
+<p>The demos use free CC0 low-poly art (KayKit characters, kitchen, food
+and furniture; Kenney supermarket shelves and cash registers) and CC0
+sounds (Kenney), so they look and sound like a game, and you may ship
+them in your game. Any part can be swapped for your own models and
+sounds. The kit is about clean, readable, extendable code.</p>
+<h2 id="requirements">2. Requirements</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Thing</th>
+<th>Version / note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unity</td>
+<td>6.3 LTS (6000.3) or newer</td>
+</tr>
+<tr class="even">
+<td>Render pipeline</td>
+<td>URP. The demo materials use URP Lit. The code itself does not depend
+on URP.</td>
+</tr>
+<tr class="odd">
+<td>FishNet</td>
+<td>4.x, free. <strong>Not included in this package.</strong> Asset
+Store: “FishNet: Networking Evolved”, or GitHub.</td>
+</tr>
+<tr class="even">
+<td>Input</td>
+<td>New Input System, old Input Manager, or “Both”. The kit detects what
+you use. Gamepads (Xbox, PlayStation, Switch Pro, most PC pads) need the
+Input System (“Input System” or “Both”).</td>
+</tr>
+<tr class="odd">
+<td>Other packages</td>
+<td>uGUI (com.unity.ugui, on by default). No AI Navigation package
+needed.</td>
+</tr>
+</tbody>
+</table>
+<p>Tested with Unity 6000.3.5f2, URP 17, FishNet 4.7.4, Input System
+1.17.</p>
+<h2 id="installation">3. Installation</h2>
+<ol type="1">
+<li>Create a project with the <strong>Universal 3D</strong> template (or
+use your URP project).</li>
+<li>Install <strong>FishNet</strong>. FishNet adds the scripting define
+<code>FISHNET</code>.</li>
+<li>Import <strong>Co-op Sim Kit</strong>.</li>
+</ol>
+<p>The kit’s code only compiles when the <code>FISHNET</code> define
+exists. If you import the kit before FishNet, you get <strong>no
+errors</strong>: a small window explains what to install, and you can
+open it again from <strong>Tools → Co-op Sim Kit → Install FishNet
+(required)</strong>. As soon as FishNet is installed, the kit turns on
+by itself.</p>
+<h3 id="after-importing">After importing</h3>
+<p>Open a demo scene and press Play. If the Console shows
+<code>SpawnablePrefabs is null on NetworkManager</code>, click
+<strong>Tools → Co-op Sim Kit → Fix Network Setup In Open
+Scene</strong>, then save the scene. This points FishNet at its prefab
+list and refreshes it.</p>
+<h2 id="quick-start">4. Quick start</h2>
+<ol type="1">
+<li>Open <code>CoopSimKit/Demos/Store/StoreDemo.unity</code>.</li>
+<li>Press <strong>Play</strong>, type a name, click <strong>Host
+game</strong>.</li>
+<li>Use the computer to order a box. Carry it to a shelf. Press
+<strong>E</strong> to stock.</li>
+<li>Flip the <strong>OPEN</strong> sign. Stand behind the till and press
+<strong>E</strong> to scan products.</li>
+</ol>
+<h3 id="playing-co-op-on-one-computer">Playing co-op on one
+computer</h3>
+<ul>
+<li>Make a build (<strong>File → Build Profiles → Build</strong>) and
+run it. Click <strong>Join game</strong>, address
+<code>localhost</code>.</li>
+<li>Or use a project-clone tool (Multiplayer Play Mode, ParrelSync) and
+join from the second editor.</li>
+</ul>
+<h3 id="playing-on-the-same-network-lan-wi-fi">Playing on the same
+network (LAN / Wi-Fi)</h3>
+<p>No IP typing needed: the host’s game is listed in the main menu of
+every other player on the same network under <strong>Games on your
+network</strong> (“Sam’s game (2 players)”). Click it to join. This uses
+a small UDP message on port <strong>47777</strong>
+(<code>LanDiscovery</code> component, added to the menu automatically).
+Only games of the same scene are listed. The first time, Windows may ask
+to allow the game through the firewall: allow it for private networks.
+Not available in WebGL builds.</p>
+<h3 id="joining-later-and-leaving">Joining later and leaving</h3>
+<ul>
+<li>Players can join a game that is already running. They get the full
+current state: money, level, day, shelves and prices, bought expansions,
+staff, shop name and colors, customers and items.</li>
+<li>If the host leaves, every other player goes back to the main menu,
+which says “The host left the game (or the connection was lost).”</li>
+<li>If a player leaves, the item in their hands drops and the game goes
+on.</li>
+</ul>
+<h3 id="playing-over-the-internet">Playing over the internet</h3>
+<p>The demos use FishNet’s <strong>Tugboat</strong> transport (IP + port
+7770, UDP). The host must open/forward that port, or you can switch to a
+relay or Steam transport (see 9.9).</p>
+<h2 id="controls">5. Controls</h2>
+<p>Keyboard and mouse, and any gamepad the Input System knows (Xbox,
+PlayStation, Switch Pro, most PC pads). Players can switch between them
+at any time.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Keyboard / mouse</th>
+<th>Xbox</th>
+<th>PlayStation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Move / look</td>
+<td>WASD / mouse</td>
+<td>Left stick / right stick</td>
+<td>Left stick / right stick</td>
+</tr>
+<tr class="even">
+<td>Run</td>
+<td>Shift</td>
+<td>LT or press left stick</td>
+<td>L2 or press left stick</td>
+</tr>
+<tr class="odd">
+<td>Jump</td>
+<td>Space</td>
+<td>A</td>
+<td>Cross</td>
+</tr>
+<tr class="even">
+<td>Use: pick up, put down, stock, scan, cook, serve</td>
+<td>E</td>
+<td>X</td>
+<td>Square</td>
+</tr>
+<tr class="odd">
+<td>Drop what you hold</td>
+<td>Q</td>
+<td>B</td>
+<td>Circle</td>
+</tr>
+<tr class="even">
+<td>Throw what you hold</td>
+<td>F or left click</td>
+<td>RT</td>
+<td>R2</td>
+</tr>
+<tr class="odd">
+<td>Raise / lower a shelf price (Store)</td>
+<td>R / T</td>
+<td>RB / LB</td>
+<td>R1 / L1</td>
+</tr>
+<tr class="even">
+<td>Pause menu</td>
+<td>Esc</td>
+<td>Menu (Start)</td>
+<td>Options</td>
+</tr>
+<tr class="odd">
+<td>In menus: move / press / back</td>
+<td>Mouse / Esc</td>
+<td>D-pad or left stick / A / B</td>
+<td>D-pad or left stick / Cross / Circle</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Prompts follow the device in use: “[E] Pick up” shows as “[X] Pick
+up” on an Xbox pad and “[Square] Pick up” on a PlayStation pad. The help
+line at the bottom of the screen changes too.</li>
+<li>With a gamepad, menus and windows select their first button by
+themselves, so you can move with the D-pad or stick and press A /
+Cross.</li>
+<li>With the old Input Manager only (Active Input Handling: “Input
+Manager (Old)”), there is no gamepad support. Set it to “Both” or “Input
+System Package (New)” for gamepads.</li>
+</ul>
+<p>All input is in one file: <code>Runtime/Core/CoopInput.cs</code>.
+Stick look speed: <code>CoopInput.GamepadLookSpeed</code> (degrees per
+second), stick dead zone: <code>CoopInput.StickDeadZone</code>.</p>
+<h2 id="how-the-demos-play">6. How the demos play</h2>
+<h3 id="store">Store</h3>
+<ol type="1">
+<li>The <strong>computer</strong> opens the stock catalog. Buying a box
+costs money. Boxes appear on the yellow area.</li>
+<li>Carry a box to a shelf and press <strong>E</strong>: one product
+goes on the shelf per press. A shelf holds one product type. An empty
+box can go back to the shelf to take stock off.</li>
+<li>Look at a shelf and press <strong>R / T</strong> to change its
+price. Customers compare your price with the normal price. Too expensive
+and they skip it and say so.</li>
+<li>Flip the <strong>OPEN</strong> sign. Customers walk in, pick
+products, and line up at the till.</li>
+<li>Stand at the till and press <strong>E</strong> to scan each product.
+When all are scanned, the customer pays.</li>
+<li>Throw empty boxes in the <strong>trash bin</strong>.</li>
+<li>At closing time the day ends. A summary shows income, costs,
+customers served and lost.</li>
+</ol>
+<h3 id="restaurant">Restaurant</h3>
+<ol type="1">
+<li>Flip the sign. Customers take a free seat and order from the menu
+(Burger, Salad, Coffee).</li>
+<li>Take ingredients from the <strong>crates</strong> (each costs a
+little).</li>
+<li><strong>Stove</strong>: raw patty → cooked patty (6 s). Wait too
+long and it burns.</li>
+<li><strong>Cutting board</strong>: press <strong>E</strong> a few times
+to chop lettuce or slice a tomato.</li>
+<li><strong>Assembly counter</strong>: bun + cooked patty = Burger;
+sliced lettuce + sliced tomato = Salad.</li>
+<li><strong>Coffee machine</strong>: cup → coffee.</li>
+<li>Carry the dish to the customer and press <strong>E</strong>. Fast
+service = bigger tip and better rating.</li>
+<li>Or put the dish on the <strong>pass</strong> (the warm counter
+between kitchen and dining room). A hired <strong>waiter</strong>
+carries it to the customer who ordered it.</li>
+</ol>
+<p>A better rating brings customers more often (both demos).</p>
+<h3 id="running-the-business-both-demos">Running the business (both
+demos)</h3>
+<p>All of this works in co-op: the host decides, every player sees the
+same state, and it is saved.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Level and XP</strong></td>
+<td>Every happy customer gives XP. The HUD shows your level and an XP
+bar. New products and dishes unlock at higher levels (Store: milk and
+apples at 2, soap at 3, soup at 4; Restaurant: salad at 2). Locked items
+show “locked — reach level X” in the catalog.</td>
+</tr>
+<tr class="even">
+<td><strong>Cash or card</strong> (Store)</td>
+<td>Some customers pay cash. A window opens at the till: click the notes
+and coins to build the change, then <strong>Give</strong>. Too little:
+the customer refuses. Too much: you lose the extra.</td>
+</tr>
+<tr class="odd">
+<td><strong>Litter</strong></td>
+<td>Customers sometimes drop litter (Store) or leave a dirty plate
+(Restaurant). A dirty shop makes customers less happy; a dirty table
+cannot be used. Pick litter up with <strong>E</strong> and throw it in
+the trash.</td>
+</tr>
+<tr class="even">
+<td><strong>Staff</strong></td>
+<td>At the <strong>office computer</strong>: every worker in the scene
+is listed with its wage. Store: a cashier for each till (scans and gives
+change) and a cleaner (walks to litter, carries it to the bin).
+Restaurant: a cleaner and a waiter (from level 2; brings dishes from the
+pass to the tables). Each worker costs a daily wage. Make your own job:
+section 9.6d.</td>
+</tr>
+<tr class="odd">
+<td><strong>Expansion</strong></td>
+<td>A taped-off area (Store: back room with 3 shelves; Restaurant:
+terrace with 2 tables). Look at its sign and press <strong>E</strong> to
+buy it when you reach the level. Customers start using it at once.</td>
+</tr>
+<tr class="even">
+<td><strong>Bills and loan</strong></td>
+<td>Each day ends with rent, wages and the loan payment (“bills” in the
+day summary). At the office computer you can take a bank loan and pay it
+back in daily parts, or repay it early.</td>
+</tr>
+<tr class="odd">
+<td><strong>Shop look</strong></td>
+<td>At the office computer: type the shop name (shown on the sign above
+the door) and pick wall and floor colors.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.-build-your-own-shop">6b. Build your own shop</h2>
+<p>You do not have to start from a demo scene. Any layout works: the
+code has no fixed positions. Customers find shelves, checkouts and seats
+by themselves, and their walking map is built when the game starts.</p>
+<p><strong>Step by step</strong></p>
+<ol type="1">
+<li>Make a new scene. Right-click in the Hierarchy → <strong>Co-op Sim
+Kit → Game Setup (Store)</strong> (or Restaurant). This adds the network
+manager, game manager, HUD, menu, menu camera, 4 player spawn points, a
+<strong>Level</strong> object and a <strong>Customer
+Entrance</strong>.</li>
+<li>Build your building <strong>under the Level object</strong>: floors,
+walls, your own models. Customers walk on every collider under Level and
+around every collider under Level. (Use your own models or <strong>Co-op
+Sim Kit → Floor / Wall</strong>.)</li>
+<li>Add the gameplay parts from <strong>Co-op Sim Kit → Store /
+Restaurant / …</strong>: Shelf, Checkout (with queue), Order Computer
+(with delivery area), Dining Table (2 seats), Stove, Cutting Board,
+Assembly Counter, Coffee Machine, Ingredient Crate, Serving Counter (the
+pass), Menu Board, Open Sign, Trash Bin, Office Computer, Expansion
+Area, and <strong>Staff → Cleaner / Waiter</strong> (each checkout
+already comes with its cashier). Each part appears where the Scene view
+is looking. Move and turn it as you like (the blue arrow is its front:
+customers stand there).</li>
+<li>Move the <strong>Customer Entrance</strong> points (CustomerSpawn,
+CustomerExit) to your door, on a floor.</li>
+<li><strong>Tools → Co-op Sim Kit → Check My Scene.</strong> It lists
+anything that would not work, in plain words (for example “Customers
+cannot reach the queue of Checkout 2: the floor ‘Floor’ is not under the
+Level object”). Most problems have a <strong>Fix</strong> button, or
+click <strong>Fix everything</strong>.</li>
+<li>Save, press Play, Host.</li>
+</ol>
+<p><strong>Examples:</strong> Tools → Co-op Sim Kit → Examples →
+<strong>Build Custom Layout Store</strong> builds a different
+supermarket (entrance on the side, shelves in columns, a back room), and
+<strong>Build Custom Layout Restaurant</strong> a different restaurant
+(kitchen along the side wall, the pass in a low counter, a terrace),
+using only these parts. Read
+<code>Editor/Examples/CustomLayoutExample.cs</code> and
+<code>CustomLayoutRestaurantExample.cs</code>: you can call the same
+<code>KitParts</code> methods from your own editor scripts. Both scenes
+pass the same automated test as the demos.</p>
+<p><strong>Good to know</strong> - The Level object’s <strong>Bounds
+Size</strong> (100 × 20 × 100 m by default) must cover your whole level.
+- Shelves and checkouts each need a unique <strong>Save Key</strong>
+(the parts make one; Check My Scene finds duplicates). - To use your own
+model for a part, put it as a child of the part and delete the simple
+shapes. Keep the root object and its collider.</p>
+<h2 id="c.-make-your-own-menu-or-steam-only-or-a-lobby">6c. Make your
+own menu (or Steam-only, or a lobby)</h2>
+<p>The kit’s menu (<code>ConnectionMenu</code>) is only one user of
+<strong><code>CoopNetwork</code></strong>, a small static API. To use
+your own UI, untick <strong>Show Default Menu</strong> on the
+<code>Menus</code> object (or delete it) and call:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CoopNetwork.Host(continueSave)</code></td>
+<td>Start a game here (server + your player).</td>
+</tr>
+<tr class="even">
+<td><code>CoopNetwork.Join(address, port)</code> /
+<code>JoinTyped("1.2.3.4:7770")</code></td>
+<td>Join a game. With a Steam transport, the address is the host’s Steam
+ID.</td>
+</tr>
+<tr class="odd">
+<td><code>CoopNetwork.StartLanSearch()</code> +
+<code>CoopNetwork.LanGames</code></td>
+<td>Games on the same network; <code>CoopNetwork.Join(game)</code> joins
+one.</td>
+</tr>
+<tr class="even">
+<td><code>CoopNetwork.Leave()</code></td>
+<td>Leave (the host stops the game for everyone).</td>
+</tr>
+<tr class="odd">
+<td><code>CoopNetwork.Joined</code>, <code>ConnectFailed</code>,
+<code>Left</code></td>
+<td>Events for your UI (“Could not connect.”, “The host left the
+game.”).</td>
+</tr>
+<tr class="even">
+<td><code>CoopSession.LocalPlayerName</code>,
+<code>CharacterIndex</code></td>
+<td>Name and character the player chose.</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode csharp"><code class="sourceCode cs"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> CoopSimKit<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> UnityEngine<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MyMenu <span class="op">:</span> MonoBehaviour</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">OnHostButton</span><span class="op">()</span> <span class="op">{</span> CoopSession<span class="op">.</span><span class="fu">LocalPlayerName</span> <span class="op">=</span> <span class="st">&quot;Sam&quot;</span><span class="op">;</span> CoopNetwork<span class="op">.</span><span class="fu">Host</span><span class="op">();</span> <span class="op">}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">OnJoinButton</span><span class="op">(</span><span class="dt">string</span> ip<span class="op">)</span> <span class="op">=&gt;</span> CoopNetwork<span class="op">.</span><span class="fu">JoinTyped</span><span class="op">(</span>ip<span class="op">);</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">OnEnable</span><span class="op">()</span>  <span class="op">{</span> CoopNetwork<span class="op">.</span><span class="fu">Joined</span> <span class="op">+=</span> Hide<span class="op">;</span> CoopNetwork<span class="op">.</span><span class="fu">ConnectFailed</span> <span class="op">+=</span> Show<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">OnDisable</span><span class="op">()</span> <span class="op">{</span> CoopNetwork<span class="op">.</span><span class="fu">Joined</span> <span class="op">-=</span> Hide<span class="op">;</span> CoopNetwork<span class="op">.</span><span class="fu">ConnectFailed</span> <span class="op">-=</span> Show<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">Hide</span><span class="op">()</span> <span class="op">=&gt;</span> gameObject<span class="op">.</span><span class="fu">SetActive</span><span class="op">(</span><span class="kw">false</span><span class="op">);</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">Show</span><span class="op">(</span><span class="dt">string</span> reason<span class="op">)</span> <span class="op">=&gt;</span> Debug<span class="op">.</span><span class="fu">Log</span><span class="op">(</span>reason<span class="op">);</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Online with Steam:</strong> the network code does not care
+how players connect. Replace the Tugboat transport on the NetworkManager
+with a Steam transport (FishySteamworks) and your menu calls
+<code>CoopNetwork.Host()</code> / <code>CoopNetwork.Join(steamId)</code>
+the same way. (A ready Steam lobby + invite add-on is planned.)</p>
+<h2 id="architecture">7. Architecture</h2>
+<h3 id="server-decides-clients-ask">7.1 Server decides, clients ask</h3>
+<p>Every gameplay action goes through one path:</p>
+<pre><code>Player presses E
+  → CoopPlayer (owner client) finds what it looks at: an Interactable
+  → CoopPlayer.Use(target, type, argument)   — one ServerRpc
+  → Server: Interactable.ServerCanReach(player)   (distance check)
+  → Server: Interactable.ServerInteract(player, type, argument)
+  → Server changes SyncVars / SyncLists
+  → All clients redraw from the synced values</code></pre>
+<p>Your own objects never write RPCs for interaction. You override two
+methods and you are done.</p>
+<h3 id="who-moves-what">7.2 Who moves what</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>Moved by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Player</td>
+<td>Its own client (FishNet NetworkTransform, client authority)</td>
+</tr>
+<tr class="even">
+<td>Held item</td>
+<td>The holder’s client (ownership is given on pick-up)</td>
+</tr>
+<tr class="odd">
+<td>Dropped item</td>
+<td>The holder’s client for a short time, then the server takes it back
+(2.5 s)</td>
+</tr>
+<tr class="even">
+<td>Customers</td>
+<td>Server only (NavMeshAgent exists only on the server)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-not-code">7.3 Data, not code</h3>
+<ul>
+<li><code>ItemDefinition</code> (ScriptableObject): id, name, look
+(shape, color, size or your own prefab), buy price, sell price, box
+size, shelf capacity.</li>
+<li><code>RecipeDefinition</code>: inputs → output, time
+(<code>processSeconds</code>) <strong>or</strong> work presses
+(<code>workPresses</code>), optional burning (<code>burnSeconds</code>,
+<code>burntOutput</code>).</li>
+<li><code>ItemDatabase</code>: the list of all items. One per game.
+Items are sent over the network as an index into this list, so it must
+be the same on all machines (it is, when it ships with your build).</li>
+</ul>
+<h3 id="one-prefab-for-all-items">7.4 One prefab for all items</h3>
+<p><code>NetItem</code> is a single networked prefab used for
+<strong>every</strong> item and every box. Its look is built at runtime
+from the <code>ItemDefinition</code>. This keeps FishNet’s prefab list
+tiny and makes adding products a data-only job.</p>
+<h3 id="customers">7.5 Customers</h3>
+<p><code>Customer</code> is the base class (movement, speech bubble,
+patience bar, leaving). <code>StoreCustomer</code> and
+<code>RestaurantCustomer</code> only describe their own steps as a small
+state machine. <code>CustomerSpawner</code> spawns them while the shop
+is open. <code>RuntimeNavMesh</code> bakes a walk mesh when the server
+starts, so you do not need to bake anything or install AI
+Navigation.</p>
+<h2 id="script-reference">8. Script reference</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CoopGameManager</code></td>
+<td>Money, day, clock, phase (closed / open / summary), rating,
+notifications, saving. One per scene, on a NetworkObject.</td>
+</tr>
+<tr class="even">
+<td><code>CoopPlayer</code></td>
+<td>First-person movement, camera, aiming at Interactables, carrying one
+item, name and color.</td>
+</tr>
+<tr class="odd">
+<td><code>NetItem</code></td>
+<td>Any item or box that can be picked up, dropped and thrown.</td>
+</tr>
+<tr class="even">
+<td><code>Interactable</code></td>
+<td>Base class for anything a player can use.</td>
+</tr>
+<tr class="odd">
+<td><code>OpenSign</code></td>
+<td>Opens the shop for the day.</td>
+</tr>
+<tr class="even">
+<td><code>TrashBin</code></td>
+<td>Destroys what you throw in.</td>
+</tr>
+<tr class="odd">
+<td><code>Shelf</code></td>
+<td>Holds one product type, price, stock. Saved.</td>
+</tr>
+<tr class="even">
+<td><code>CheckoutCounter</code> + <code>QueueLine</code></td>
+<td>Till, scanning, payment and the line of customers.</td>
+</tr>
+<tr class="odd">
+<td><code>OrderTerminal</code> + <code>CatalogWindow</code></td>
+<td>Buying stock boxes.</td>
+</tr>
+<tr class="even">
+<td><code>ItemDispenser</code></td>
+<td>Crate that gives one item (optionally paid).</td>
+</tr>
+<tr class="odd">
+<td><code>ProcessingStation</code></td>
+<td>Stove, cutting board, assembly, coffee — any recipe station.</td>
+</tr>
+<tr class="even">
+<td><code>DiningSeat</code>, <code>RestaurantMenu</code></td>
+<td>Seats with a plate point; the list of dishes customers can
+order.</td>
+</tr>
+<tr class="odd">
+<td><code>Customer</code>, <code>StoreCustomer</code>,
+<code>RestaurantCustomer</code></td>
+<td>AI customers.</td>
+</tr>
+<tr class="even">
+<td><code>CustomerSpawner</code>, <code>RuntimeNavMesh</code></td>
+<td>Customer flow and walking.</td>
+</tr>
+<tr class="odd">
+<td><code>CoopHud</code>, <code>ConnectionMenu</code>,
+<code>CoopUI</code></td>
+<td>Money/clock/prompt HUD, host/join menu, small UI helpers. Built from
+code.</td>
+</tr>
+<tr class="even">
+<td><code>CoopNetwork</code>, <code>LanDiscovery</code></td>
+<td>Host / join / leave API for any menu; finding games on the local
+network.</td>
+</tr>
+<tr class="odd">
+<td><code>KitParts</code>, <code>SceneChecker</code> (editor)</td>
+<td>Ready parts for your own level (GameObject → Co-op Sim Kit); Check
+My Scene.</td>
+</tr>
+<tr class="even">
+<td><code>CoopSaveSystem</code>, <code>ISaveable</code></td>
+<td>JSON save on the host.</td>
+</tr>
+<tr class="odd">
+<td><code>CoopInput</code></td>
+<td>All keys in one place.</td>
+</tr>
+<tr class="even">
+<td><code>ShopExpansion</code></td>
+<td>A buyable area: needs a level and money, hides its blockers, makes
+linked shelves/seats usable, rebuilds the NavMesh. Saved.</td>
+</tr>
+<tr class="odd">
+<td><code>ManagementTerminal</code> + <code>ManagementWindow</code></td>
+<td>Office computer: staff, bank loan, shop name and colors.</td>
+</tr>
+<tr class="even">
+<td><code>PlayerRoles</code></td>
+<td>Optional roles (Chef / Server …): which Role Areas each role may
+use.</td>
+</tr>
+<tr class="odd">
+<td><code>StaffWorker</code></td>
+<td>Base class of every worker: hire / let go, wage, unlock level, save,
+character, walking, speech bubble, carrying.</td>
+</tr>
+<tr class="even">
+<td><code>CashierWorker</code>, <code>CleanerWorker</code>,
+<code>WaiterWorker</code></td>
+<td>The three ready jobs.</td>
+</tr>
+<tr class="odd">
+<td><code>ServingCounter</code></td>
+<td>The pass: dishes waiting for a waiter (players can take them
+too).</td>
+</tr>
+<tr class="even">
+<td><code>ChangeWindow</code></td>
+<td>The cash-change window at the till.</td>
+</tr>
+<tr class="odd">
+<td><code>StoreDecor</code></td>
+<td>Applies the shop name and wall/floor colors to the scene.</td>
+</tr>
+<tr class="even">
+<td><code>CharacterProfile</code>, <code>CharacterRoster</code></td>
+<td>One character (model + animations); which characters are used for
+players, customers and staff.</td>
+</tr>
+<tr class="odd">
+<td><code>CharacterVisual</code></td>
+<td>Shows the character model and drives its Animator (Speed, Carrying,
+Sitting, Working).</td>
+</tr>
+<tr class="even">
+<td><code>ItemVisuals</code>, <code>Labels</code>,
+<code>Billboard</code>, <code>Money</code></td>
+<td>Helpers.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="main-server-api-coopgamemanager.instance">Main server API
+(<code>CoopGameManager.Instance</code>)</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Member</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ServerEarn(int cents)</code></td>
+<td>Add money (counts as income).</td>
+</tr>
+<tr class="even">
+<td><code>ServerSpend(int cents, bool force = false)</code></td>
+<td>Pay. Returns false if there is not enough money (unless
+<code>force</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>ServerSpawnItem(index, isBox, quantity, position, rotation)</code></td>
+<td>Spawn an item or a box.</td>
+</tr>
+<tr class="even">
+<td><code>ServerCustomerServed(float satisfaction01)</code> /
+<code>ServerCustomerLost()</code></td>
+<td>Update rating and day stats.</td>
+</tr>
+<tr class="odd">
+<td><code>ServerNotify(string)</code></td>
+<td>Show a message to all players.</td>
+</tr>
+<tr class="even">
+<td><code>ServerAddXp(int)</code></td>
+<td>Give XP (levels up and announces new unlocks).</td>
+</tr>
+<tr class="odd">
+<td><code>Level</code>, <code>Xp</code>, <code>XpToNext(level)</code>,
+<code>IsUnlocked(item)</code></td>
+<td>Read the level and check if an item is unlocked.</td>
+</tr>
+<tr class="even">
+<td><code>LoanLeftCents</code>, <code>DailyWagesCents</code>,
+<code>StoreName</code>, <code>WallColor</code>,
+<code>FloorColor</code></td>
+<td>Read the business state.</td>
+</tr>
+<tr class="odd">
+<td><code>ServerOpenShop()</code> / <code>ServerCloseEarly()</code></td>
+<td>Control the day.</td>
+</tr>
+<tr class="even">
+<td><code>MoneyCents</code>, <code>Day</code>, <code>Phase</code>,
+<code>Clock</code>, <code>Rating</code>, <code>IsOpen</code></td>
+<td>Read anywhere.</td>
+</tr>
+</tbody>
+</table>
+<p>Money is always stored as <strong>integer cents</strong>
+(<code>Money.Format(1250)</code> → <code>$12.50</code>).</p>
+<h2 id="how-to">9. How to …</h2>
+<h3 id="add-a-product-store">9.1 Add a product (Store)</h3>
+<ol type="1">
+<li>Right-click in the Project window → <strong>Create → Co-op Sim Kit →
+Item Definition</strong> (or duplicate one in
+<code>Demos/Store/Items</code>).</li>
+<li>Set <code>id</code> (unique, never change it after release — saves
+use it), name, prices, box size, shelf capacity, look.</li>
+<li>Add it to the <code>ItemDatabase</code> list.</li>
+</ol>
+<p>It appears in the stock catalog automatically.</p>
+<h3 id="add-a-dish-or-recipe-restaurant">9.2 Add a dish or recipe
+(Restaurant)</h3>
+<ol type="1">
+<li>Create the output item (and any new ingredients) as in 9.1 and add
+them to the database.</li>
+<li><strong>Create → Co-op Sim Kit → Recipe</strong>. Set inputs,
+output, and either <code>processSeconds</code> (cooks by itself) or
+<code>workPresses</code> (player presses E). For food that burns, set
+<code>burnSeconds</code> and <code>burntOutput</code>.</li>
+<li>Add the recipe to a <code>ProcessingStation</code>’s
+<code>recipes</code> list.</li>
+<li>If customers should order it, add the dish to the
+<code>RestaurantMenu</code> in the scene.</li>
+<li>If players need a new raw ingredient, add an
+<code>ItemDispenser</code> for it.</li>
+</ol>
+<h3 id="make-your-own-interactable">9.3 Make your own interactable</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode csharp"><code class="sourceCode cs"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> CoopSimKit<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> TipJar <span class="op">:</span> Interactable</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">override</span> <span class="dt">string</span> <span class="fu">GetPrompt</span><span class="op">(</span>CoopPlayer player<span class="op">)</span> <span class="op">=&gt;</span> <span class="st">&quot;[E] Take the tips&quot;</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">override</span> <span class="dt">void</span> <span class="fu">ServerInteract</span><span class="op">(</span>CoopPlayer player<span class="op">,</span> InteractionType type<span class="op">,</span> <span class="dt">int</span> argument<span class="op">)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="kw">if</span> <span class="op">(</span>type <span class="op">==</span> InteractionType<span class="op">.</span><span class="fu">Primary</span><span class="op">)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            Game<span class="op">.</span><span class="fu">ServerEarn</span><span class="op">(</span><span class="dv">500</span><span class="op">);</span> <span class="co">// $5.00</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Put it on a GameObject with a <strong>NetworkObject</strong> and a
+<strong>Collider</strong>. That is all.</p>
+<ul>
+<li><code>GetPrompt</code> runs on the client. Return <code>null</code>
+to show nothing.</li>
+<li><code>ServerInteract</code> runs on the server only. Change synced
+state here.</li>
+<li><code>InteractionType</code>: <code>Primary</code> (E),
+<code>Secondary</code> (R), <code>Tertiary</code> (T), <code>Menu</code>
+(from a UI window, with <code>argument</code>).</li>
+<li><code>player.HeldItem</code>,
+<code>player.ServerConsumeHeld()</code>,
+<code>player.ServerPickUp(item)</code> let you work with what the player
+holds.</li>
+<li>Override <code>HandleLocally</code> to open a local UI window first
+(see <code>OrderTerminal</code>).</li>
+<li>Override <code>ServerCanReach</code> for a custom reach rule.</li>
+</ul>
+<h3 id="make-your-own-customer">9.4 Make your own customer</h3>
+<p>Derive from <code>Customer</code> and write two methods:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode csharp"><code class="sourceCode cs"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> WindowShopper <span class="op">:</span> Customer</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="kw">override</span> <span class="dt">void</span> <span class="fu">OnServerBegin</span><span class="op">()</span> <span class="op">=&gt;</span> <span class="fu">MoveTo</span><span class="op">(</span>Vector3<span class="op">.</span><span class="fu">zero</span><span class="op">);</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="kw">override</span> <span class="dt">void</span> <span class="fu">OnServerTick</span><span class="op">()</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">if</span> <span class="op">(</span><span class="fu">HasArrived</span><span class="op">())</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            <span class="fu">Leave</span><span class="op">(</span><span class="st">&quot;Just looking!&quot;</span><span class="op">);</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Helpers: <code>MoveTo</code>, <code>HasArrived</code>,
+<code>StopMoving</code>, <code>FaceTowards</code>, <code>Say</code>,
+<code>SetPatience</code>, <code>Leave</code>. Override
+<code>OnServerRemoved</code> to free seats or queue places. Put your
+prefab on the <code>CustomerSpawner</code>.</p>
+<h3 id="use-your-own-models">9.5 Use your own models</h3>
+<ul>
+<li><strong>Items</strong>: set <code>Visual Prefab</code> on the
+ItemDefinition. Do not put a NetworkObject on it.</li>
+<li><strong>Shelves, counters, stations</strong>: replace the child
+cubes with your model. Keep the root components and collider.</li>
+<li><strong>Players, customers and staff</strong>: use Character
+Profiles (next section). No prefab editing needed.</li>
+</ul>
+<h3 id="use-your-own-characters-players-customers-staff">9.6 Use your
+own characters (players, customers, staff)</h3>
+<p>Every character in the game comes from a <strong>Character
+Roster</strong> (on the <code>Game</code> object →
+<code>CoopGameManager</code> → <strong>Characters</strong>). The roster
+has three lists:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>List</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Players</strong></td>
+<td>The characters players can pick in the main menu (“Auto” gives each
+player a different one).</td>
+</tr>
+<tr class="even">
+<td><strong>Customers</strong></td>
+<td>AI customers. Each customer gets a random one from this list.</td>
+</tr>
+<tr class="odd">
+<td><strong>Staff</strong></td>
+<td>Hired workers (cashiers, cleaners, waiters, your own jobs).</td>
+</tr>
+</tbody>
+</table>
+<p>A character can be in more than one list, so you decide which
+characters are for players and which are AI. Leave a list empty to use
+the simple shapes for that role.</p>
+<p><strong>Add your own character in 4 steps:</strong></p>
+<ol type="1">
+<li>Import your model (FBX). It must have a <strong>Humanoid</strong>
+rig: most game characters do (Mixamo, Synty, KayKit, Quaternius…).
+Models without a human skeleton (animals, robots with odd bones) need
+their own Animator Controller (see below).</li>
+<li>Select the model in the Project window and click <strong>Tools →
+Co-op Sim Kit → Characters → Create Profile From Selected
+Model</strong>. This sets the rig to Humanoid (if needed) and makes a
+<strong>Character Profile</strong> next to the model.</li>
+<li>Open the profile and check: <strong>Display Name</strong>,
+<strong>Height</strong> (the model is scaled to this), <strong>Color
+Parts</strong> (renderer names that get the player’s color, for example
+<code>Shirt</code>).</li>
+<li>Add the profile to the roster lists you want. Press Play.</li>
+</ol>
+<p>The kit’s animations (idle, walk, run, carry, sit, work) play on any
+Humanoid model. For your own animations, make an Animator Controller
+with the same parameters and put it in the profile’s
+<strong>Animator</strong> field:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Speed</code></td>
+<td>Float</td>
+<td>Ground speed in m/s (0 = standing, about 1.6 walking, 4.5+
+running)</td>
+</tr>
+<tr class="even">
+<td><code>Carrying</code></td>
+<td>Bool</td>
+<td>Holding an item or shopping</td>
+</tr>
+<tr class="odd">
+<td><code>Sitting</code></td>
+<td>Bool</td>
+<td>Seated (restaurant customers)</td>
+</tr>
+<tr class="even">
+<td><code>Working</code></td>
+<td>Bool</td>
+<td>Staff at work (cashier scanning)</td>
+</tr>
+</tbody>
+</table>
+<p>All parameters are optional. The character code
+(<code>CharacterVisual</code>) needs no network code: it reads synced
+data (position, held item, sitting) on every machine.</p>
+<p><strong>Rebuild the default controller:</strong> Tools → Co-op Sim
+Kit → Characters → Rebuild Default Animator.</p>
+<h3 id="b-sounds-and-music">9.6b Sounds and music</h3>
+<p>All sounds come from one <strong>Sound Library</strong> asset (on the
+<code>Game</code> object → <code>CoopGameManager</code> →
+<strong>Sounds</strong>; the demo one is
+<code>Art/Audio/SoundLibrary.asset</code>). Each entry links a sound
+event (<code>Pickup</code>, <code>Scan</code>, <code>Cash</code>,
+<code>Chop</code>, <code>LevelUp</code>, <code>Footstep</code>…) to one
+or more clips, a volume and “positional” (heard from where it happens)
+or not (heard the same everywhere).</p>
+<ul>
+<li><strong>Swap a sound:</strong> drag your clip into the entry.
+Several clips = one picked at random.</li>
+<li><strong>Music:</strong> put a looping clip in
+<strong>Music</strong>. It starts in the main menu.</li>
+<li><strong>Sizzle loop:</strong> plays on stations with
+<strong>Sizzle</strong> ticked (the stoves) while they cook.</li>
+<li><strong>Play a sound from your code:</strong> on the server
+<code>CoopAudio.ServerPlay(SoundId.Done, position)</code> (everyone
+hears it); on one machine only <code>CoopAudio.Play(...)</code> or
+<code>CoopAudio.PlayUi(...)</code>.</li>
+<li>Players set <strong>Volume</strong> (everything),
+<strong>Effects</strong> and <strong>Music</strong> under
+<strong>Settings</strong> in the main menu and the pause menu (saved per
+player). From code: <code>CoopAudio.MasterVolume</code>,
+<code>CoopAudio.EffectsVolume</code>, <code>CoopAudio.MusicVolume</code>
+(0..1).</li>
+<li>The demo sounds are set quiet on purpose (many play often with 20
+customers). Change each sound’s volume in the Sound Library.</li>
+</ul>
+<h3 id="c-level-models">9.6c Level models</h3>
+<p>The demo builders place KayKit models (stoves, counters, tables,
+chairs, crates, food) on top of the gameplay objects. Each placed model
+is scaled to the size of the object it replaces, and the object keeps
+its own collider. In your own scene, simply put any model as a child of
+a station, shelf or seat and remove the simple shapes. For items, set
+<strong>Visual Prefab</strong> on the Item Definition.</p>
+<h3 id="d-staff-place-workers-and-make-your-own-job">9.6d Staff: place
+workers and make your own job</h3>
+<p><strong>Place workers.</strong> GameObject → Co-op Sim Kit →
+<strong>Staff → Cleaner</strong> or <strong>Waiter</strong>. The worker
+waits at the spot where you put it (its blue arrow is where it looks)
+and walks from there when hired. Every checkout already has its cashier.
+A waiter needs a <strong>Serving Counter (the pass)</strong> (Restaurant
+parts); a cleaner uses the nearest trash bin. All workers in the scene
+appear in the office window by themselves. Check My Scene finds missing
+parts.</p>
+<p>Each worker has these fields (component <code>CleanerWorker</code>,
+<code>WaiterWorker</code>, …):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Job Title, Job Description</td>
+<td>Shown in the office window.</td>
+</tr>
+<tr class="even">
+<td>Wage Cents</td>
+<td>Paid at the end of each day while hired.</td>
+</tr>
+<tr class="odd">
+<td>Required Level</td>
+<td>Shop level needed before it can be hired.</td>
+</tr>
+<tr class="even">
+<td>Hired At Start</td>
+<td>Already working in a new game.</td>
+</tr>
+<tr class="odd">
+<td>Save Key</td>
+<td>Unique name for saving (the parts make one).</td>
+</tr>
+<tr class="even">
+<td>Home Point</td>
+<td>Where it waits when there is nothing to do (empty = where it was
+placed).</td>
+</tr>
+<tr class="odd">
+<td>Walks, Walk Speed</td>
+<td>Walk on the NavMesh. Off = stands still (the cashier).</td>
+</tr>
+<tr class="even">
+<td>Look, Uniform Color</td>
+<td>The child object with the character; shown only while hired.
+Characters come from the roster’s <strong>Staff</strong> list.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Make your own job.</strong> Write a class that derives from
+<code>StaffWorker</code> and fill in <code>ServerWork()</code>. It runs
+every frame on the host while the worker is hired. Hiring, wages,
+saving, the office button, the character, walking and animations are
+done for you. Example: a greeter who stands at the door and welcomes
+customers.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode csharp"><code class="sourceCode cs"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> CoopSimKit<span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> UnityEngine<span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> GreeterWorker <span class="op">:</span> StaffWorker</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">[</span>SerializeField<span class="op">]</span> <span class="kw">private</span> <span class="dt">float</span> greetDistance <span class="op">=</span> <span class="fl">2.5f</span><span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> Customer _lastGreeted<span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="kw">override</span> <span class="dt">void</span> <span class="fu">ServerWork</span><span class="op">()</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">GoHome</span><span class="op">();</span>                       <span class="co">// stay at the home spot</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="fu">SetStatus</span><span class="op">(</span><span class="st">&quot;at the door&quot;</span><span class="op">);</span>       <span class="co">// shown in the office window</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">foreach</span> <span class="op">(</span>Customer c <span class="kw">in</span> CoopGameManager<span class="op">.</span><span class="fu">Instance</span><span class="op">.</span><span class="fu">Customers</span><span class="op">)</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>            <span class="kw">if</span> <span class="op">(</span>c <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> c <span class="op">==</span> _lastGreeted <span class="op">||</span> <span class="op">!</span><span class="fu">IsNear</span><span class="op">(</span>c<span class="op">.</span><span class="fu">transform</span><span class="op">.</span><span class="fu">position</span><span class="op">,</span> greetDistance<span class="op">))</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                <span class="kw">continue</span><span class="op">;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>            _lastGreeted <span class="op">=</span> c<span class="op">;</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>            <span class="fu">Say</span><span class="op">(</span><span class="st">&quot;Welcome!&quot;</span><span class="op">,</span> <span class="dv">2</span>f<span class="op">);</span>        <span class="co">// speech bubble everyone sees</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>            <span class="fu">SetWorking</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span>           <span class="co">// &quot;Working&quot; animation</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            <span class="kw">return</span><span class="op">;</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        <span class="fu">SetWorking</span><span class="op">(</span><span class="kw">false</span><span class="op">);</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>To use it: add a Cleaner part, remove its <code>CleanerWorker</code>
+component, add <code>GreeterWorker</code>, drag the
+<strong>Look</strong> child into its Look field and set the job fields.
+Helpers you can use in <code>ServerWork()</code>: <code>MoveTo</code>,
+<code>HasArrived</code>, <code>IsNear</code>, <code>StopMoving</code>,
+<code>GoHome</code>, <code>FaceTowards</code>, <code>Say</code>,
+<code>SetStatus</code>, <code>SetWorking</code>,
+<code>ServerSetCarried(itemIndex)</code> (shows an item in the hands; -1
+= none). Override <code>OnServerHired</code> /
+<code>OnServerLetGo</code> to set up or put back what the worker was
+doing, and <code>WorkPlace</code> to show where it works (“Checkout
+1”).</p>
+<p>Rules: a walking worker needs its own <strong>NetworkObject</strong>
+and <strong>NetworkTransform</strong> on the same object and must
+<strong>not</strong> be under the Level object (the parts do this for
+you). Everything in <code>ServerWork()</code> runs only on the host;
+other players see the result (position, bubble, carried item, animation)
+automatically.</p>
+<h3 id="e-player-roles-optional">9.6e Player roles (optional)</h3>
+<p>Roles let a group split the work, for example <strong>Chef</strong>
+and <strong>Server</strong> in the restaurant or
+<strong>Stocker</strong> and <strong>Cashier</strong> in the store. They
+are <strong>off</strong> in the demos: on the <code>Game</code> object,
+open <strong>Player Roles</strong> and tick <strong>Use
+Roles</strong>.</p>
+<ul>
+<li>Each role has a name, a color and a list of <strong>Areas</strong>
+it may use.</li>
+<li>Each station, shelf, checkout, crate or customer has a <strong>Role
+Area</strong> field (on its component, for example
+<code>ProcessingStation</code> → Role Area = <code>Kitchen</code>).
+Empty = everyone may use it.</li>
+<li><strong>Allow Anyone</strong> adds a role that may use
+everything.</li>
+<li>Players pick their role in the main menu and can change it in the
+pause menu. Their role is shown under their name. Looking at something
+they may not use shows who may (“Chef / Anyone only”).</li>
+<li>The host checks every action, so roles cannot be skipped by a
+changed client.</li>
+</ul>
+<p>Demo setup: Restaurant — Chef (<code>Kitchen</code>: crates, stoves,
+boards, assembly, coffee) and Server (<code>Dining</code>: serving
+customers); the pass, trash, sign and office are for everyone. Store —
+Stocker (<code>Stock</code>: shelves, order computer) and Cashier
+(<code>Checkout</code>).</p>
+<p>From code: <code>CoopPlayer.Local.RequestRole(index)</code> (-1 =
+Anyone), <code>player.RoleIndex</code>, <code>player.RoleName</code>,
+<code>PlayerRoles.CanUse(player, target)</code>,
+<code>PlayerRoles.Current.UseRoles = true</code> (set it the same on
+every machine, before hosting). Roles only decide who may <em>use</em>
+things; for other rules (for example only the Chef earns tips) read
+<code>player.RoleName</code> in your own code.</p>
+<h3 id="f-look-effects-lighting-and-hud-icons">9.6f Look: effects,
+lighting and HUD icons</h3>
+<p><strong>Effects.</strong> Small particle effects are made from code,
+so they need no assets: coins when a customer pays, confetti when you
+buy an expansion or level up, a puff when food is done, smoke when it
+burns, dust at the trash and steam over stoves while they cook. Every
+player sees them.</p>
+<ul>
+<li>From server code:
+<code>CoopFx.ServerPlay(FxId.Coins, position)</code>. On one machine
+only: <code>CoopFx.Play(...)</code>.</li>
+<li>Your own effect:
+<code>CoopFx.Burst(position, count, colorA, colorB, size, speed, gravity, lifetime, radius)</code>
+or a steady stream with
+<code>CoopFx.Stream(parent, localPosition, color, rate)</code>.</li>
+<li>Turn all effects off (for example on slow machines):
+<code>CoopFx.Enabled = false</code>.</li>
+<li>The particles use the <code>CoopSimKit/Particle</code> shader in
+<code>Runtime/Resources</code> (soft round dots, works in URP and the
+built-in pipeline). Use your own Particle System prefab where you want a
+different look.</li>
+</ul>
+<p><strong>Music.</strong> The demos play
+<code>Art/Audio/music_shop_loop.ogg</code>, a calm 42-second loop made
+for the kit (free to use in your game). Swap it in the Sound Library →
+<strong>Music</strong>.</p>
+<p><strong>Lighting.</strong> The demo builders add a warm sun with soft
+shadows and, in URP projects, a global <strong>Post Processing</strong>
+volume (<code>Demos/DemoLook.asset</code>: tonemapping, light bloom, a
+little more color and a soft vignette). The player camera has post
+processing and FXAA turned on by <code>CoopRendering.SetupCamera</code>.
+Change the look by editing <code>DemoLook.asset</code>, or turn it off
+for your own cameras with
+<code>CoopRendering.PostProcessing = false</code>. In the built-in
+pipeline this part is skipped.</p>
+<p><strong>HUD icons.</strong> The money, day, open/closed and level
+lines have icons, and the rating shows as five stars. The icons are
+white 64 px images in <code>Runtime/Resources/CoopSimKit_Icons</code>
+(tinted in code): replace them with your own images of the same names.
+<code>CoopUI.IconImage(parent, name, size, color)</code> puts one in
+your own UI.</p>
+<p><strong>Staff look.</strong> Hired workers get a character from the
+roster’s <strong>Staff</strong> list (each worker always the same one),
+so a shop with several workers does not show the same person twice.</p>
+<h3 id="change-keys">9.7 Change keys</h3>
+<p>Edit <code>Runtime/Core/CoopInput.cs</code>. Both the new Input
+System and the old Input Manager paths are in that file, and each action
+(<code>InteractPressed</code>, <code>DropPressed</code>, …) lists its
+key and its gamepad button side by side.</p>
+<p>In your own prompt text, write keys as <code>[E]</code>,
+<code>[Q]</code>, <code>[F]</code>, <code>[R]</code> and
+<code>[T]</code>. <code>CoopInput.Localize(text)</code> turns them into
+the gamepad’s button names while a gamepad is in use (the kit’s HUD
+already does this for every prompt). If you change a key, change the
+matching name in <code>Localize</code> too.</p>
+<h3 id="saving">9.8 Saving</h3>
+<p>The host saves at the end of each day to
+<code>Application.persistentDataPath/&lt;saveSlot&gt;.json</code>:
+money, day, rating and every <code>ISaveable</code> in the scene
+(shelves in the demo). Tick <strong>Continue saved game</strong> before
+hosting to load it.</p>
+<p>To save your own object, implement <code>ISaveable</code> on a
+MonoBehaviour: <code>SaveKey</code> (unique and stable,
+e.g. <code>"oven_02"</code>), <code>CaptureState()</code> returns JSON,
+<code>RestoreState(json)</code>.</p>
+<h3 id="steam-or-relay">9.9 Steam or relay</h3>
+<p>FishNet transports are swappable. Add
+<strong>FishySteamworks</strong> (or another FishNet transport) to the
+NetworkManager GameObject and select it in
+<strong>TransportManager</strong>. The kit’s menus keep working; with
+Steam the “address” is the host’s Steam ID (see that transport’s
+documentation).</p>
+<h3 id="rebuild-the-demo-scenes">9.10 Rebuild the demo scenes</h3>
+<p><strong>Tools → Co-op Sim Kit → Build Store Demo / Build Restaurant
+Demo</strong> rebuilds the scene, prefabs, materials, items and recipes
+from code. Read <code>Editor/StoreDemoBuilder.cs</code> to see how a
+full level is put together — it is a good starting point for your own
+level script. Warning: this overwrites the files in
+<code>Demos/Store</code> or <code>Demos/Restaurant</code>.</p>
+<h3 id="tune-the-game">9.11 Tune the game</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CoopGameManager</code></td>
+<td>starting money, daily costs, open/close hour, day length, start
+rating, save slot; XP per customer, XP curve, max level; loan amount,
+interest and days; default shop name, wall and floor colors</td>
+</tr>
+<tr class="even">
+<td><code>ItemDefinition</code></td>
+<td><code>unlockLevel</code> (level needed to buy or cook it),
+<code>isLitter</code> (cleaned by the cleaner, thrown in the trash)</td>
+</tr>
+<tr class="odd">
+<td><code>CheckoutCounter</code></td>
+<td>chance a customer pays cash</td>
+</tr>
+<tr class="even">
+<td>Every worker (<code>StaffWorker</code>)</td>
+<td>wage, required level, hired at start, home point, walk speed</td>
+</tr>
+<tr class="odd">
+<td><code>CashierWorker</code> / <code>CleanerWorker</code> /
+<code>WaiterWorker</code></td>
+<td>seconds per item / seconds to pick up, reach, trash bin / pass,
+reach</td>
+</tr>
+<tr class="even">
+<td><code>ServingCounter</code></td>
+<td>how many dishes fit on the pass</td>
+</tr>
+<tr class="odd">
+<td><code>ShopExpansion</code></td>
+<td>price, required level, blockers, objects shown when bought</td>
+</tr>
+<tr class="even">
+<td><code>Shelf</code>, <code>DiningSeat</code></td>
+<td><code>requiredExpansion</code>: only used after that expansion is
+bought</td>
+</tr>
+<tr class="odd">
+<td><code>CustomerSpawner</code></td>
+<td>max customers, slowest/fastest gap (by rating), randomness</td>
+</tr>
+<tr class="even">
+<td><code>StoreCustomer</code></td>
+<td>shelves to visit, units per shelf, max price ratio, queue
+patience</td>
+</tr>
+<tr class="odd">
+<td><code>RestaurantCustomer</code></td>
+<td>think time, patience, eat time, max tip</td>
+</tr>
+<tr class="even">
+<td><code>CoopPlayer</code></td>
+<td>eye height, field of view, reach, hold position, throw speed, sky
+color</td>
+</tr>
+</tbody>
+</table>
+<h2 id="troubleshooting">10. Troubleshooting</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Co-op Sim Kit needs FishNet” window</td>
+<td>Install FishNet 4.x.</td>
+</tr>
+<tr class="even">
+<td><code>SpawnablePrefabs is null on NetworkManager</code></td>
+<td>Tools → Co-op Sim Kit → Fix Network Setup In Open Scene, save the
+scene.</td>
+</tr>
+<tr class="odd">
+<td>Pink materials</td>
+<td>You are not on URP. Convert the demo materials, or switch the
+project to URP.</td>
+</tr>
+<tr class="even">
+<td>Customers do not move</td>
+<td>Make sure the scene has a <code>RuntimeNavMesh</code> and the floor
+has colliders.</td>
+</tr>
+<tr class="odd">
+<td>Client cannot join over the internet</td>
+<td>Open UDP port 7770 on the host, or use a relay/Steam transport.</td>
+</tr>
+<tr class="even">
+<td>The game is not listed under “Games on your network”</td>
+<td>Both players must be on the same network; allow the game in the
+firewall (UDP 47777 and 7770); some public Wi-Fi blocks this. Type the
+host’s IP instead.</td>
+</tr>
+<tr class="odd">
+<td>Items look different on a client</td>
+<td>All players must run the same build (same
+<code>ItemDatabase</code>).</td>
+</tr>
+<tr class="even">
+<td>Gamepad does nothing</td>
+<td>Active Input Handling must be “Input System Package (New)” or “Both”
+(Project Settings → Player). Check the pad works in Window → Analysis →
+Input Debugger.</td>
+</tr>
+<tr class="odd">
+<td>Gamepad works only when the game window has focus (editor)</td>
+<td>Input System setting “Play Mode Input Behavior”. In a build this is
+normal.</td>
+</tr>
+</tbody>
+</table>
+<p>For more logs, set <code>CoopPlayer.LogInteractions = true</code>
+(for example from your own debug script).</p>
+<h2 id="limits">11. Limits</h2>
+<ul>
+<li>Built for 2–6 players; stress-tested with 4 players and 20 customers
+for 30 minutes.</li>
+<li>Late joiners see the current state. Items held by a player who
+leaves are dropped.</li>
+<li>The store building (walls, floor) uses simple shapes; shelves and
+tills use Kenney Mini Market models.</li>
+<li>Kit animations need a Humanoid rig. Other rigs work with your own
+Animator Controller.</li>
+<li>Saves from 1.0 load in 2.0 (new fields start at their defaults:
+level 1, no staff, no loan).</li>
+<li>The demo UI is built from code with uGUI. Replace it with your own
+UI when you add art.</li>
+</ul>
+<h2 id="third-party-software">12. Third-party software</h2>
+<p>This package does <strong>not</strong> include FishNet. FishNet is a
+separate free package by FirstGearGames, under its own license. Co-op
+Sim Kit is an add-on that uses FishNet’s public API.</p>
+<h2 id="changelog">13. Changelog</h2>
+<p><strong>2.0.0</strong> — Business update: levels, XP and unlocks;
+cash payments with a change window; litter, dirty plates and a cleaner;
+cashiers; buyable shop expansions (store back room, diner terrace);
+daily rent, wages and a bank loan; shop name sign and wall/floor colors;
+office computer; XP bar in the HUD; 3D labels are now hidden behind
+walls. Both demos and the smoke test cover every new system. Characters:
+animated players, customers and cashiers (KayKit CC0 models); Character
+Profiles and a Character Roster to use your own Humanoid models with no
+code; character select in the main menu. Look and sound: KayKit kitchen,
+food and furniture models in both demos; sound system with a Sound
+Library (CC0 Kenney sounds + kit-made sounds), footsteps, cooking
+sizzle, volume settings (master, effects, music) in the main and pause
+menus; rounded UI panels and floating “+$” money text. Own levels: Kit
+Parts in GameObject → Co-op Sim Kit (game setup, level, floors, walls,
+every gameplay part), Check My Scene with Fix buttons, and a custom
+layout example that passes the full automated test. Menu: CoopNetwork
+API, so you can build your own menu; “Show Default Menu” switch.
+Multiplayer: games on the same network are listed in the main menu (LAN
+discovery); join by “address:port”; clear message when the host leaves.
+Tested with a second game build that joins a running game: same state on
+both sides, changes from the joiner reach the host, clean return to the
+menu when the host leaves. Gamepads: Xbox and PlayStation (and other)
+gamepads for moving, looking, every action and the menus; prompts and
+the help line show the right button names for the pad in use; the
+automated test drives a virtual gamepad (walk, aim, pick up, throw, open
+and use the pause menu). Staff: one <code>StaffWorker</code> base class
+for every job (hire, wage, unlock level, save, character, walking,
+speech bubble, carrying); every worker is listed in the office window by
+itself; the cleaner now walks to litter and carries it to the bin; new
+waiter and serving counter (the pass) in the restaurant; Staff parts in
+GameObject → Co-op Sim Kit; Check My Scene checks workers; “make your
+own job” example in the manual. Player roles (optional, off by default):
+roles with the areas they may use, Role Area on every interactable, role
+pick in the main and pause menus, checked by the host. Polish: particle
+effects (coins, confetti, puff, smoke, dust, stove steam) made from code
+with the <code>CoopFx</code> API; a kit-made background music loop;
+warmer demo lighting and a URP post-processing look; HUD icons and a
+five-star rating; staff use different characters from the roster.</p>
+<p><strong>1.0.0</strong> — First release. Shared core, Store demo,
+Restaurant demo, demo builders, saving, docs.</p></main></div>
+</body></html>
