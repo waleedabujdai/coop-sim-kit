@@ -163,6 +163,9 @@ lighting and HUD icons</a></li>
 <li><a href="#saving" id="toc-saving">9.8 Saving</a></li>
 <li><a href="#steam-or-relay" id="toc-steam-or-relay">9.9 Steam or
 relay</a></li>
+<li><a href="#b-single-player-and-web-webgl-builds"
+id="toc-b-single-player-and-web-webgl-builds">9.9b Single player and Web
+(WebGL) builds</a></li>
 <li><a href="#rebuild-the-demo-scenes"
 id="toc-rebuild-the-demo-scenes">9.10 Rebuild the demo scenes</a></li>
 <li><a href="#tune-the-game" id="toc-tune-the-game">9.11 Tune the
@@ -1343,6 +1346,32 @@ NetworkManager GameObject and select it in
 <strong>TransportManager</strong>. The kit’s menus keep working; with
 Steam the “address” is the host’s Steam ID (see that transport’s
 documentation).</p>
+<h3 id="b-single-player-and-web-webgl-builds">9.9b Single player and Web
+(WebGL) builds</h3>
+<p>The kit includes an <strong>Offline Transport</strong>: the server
+and your own player run in the same game and talk in memory, with no
+network sockets. Use it for a single-player mode or a game that runs in
+a browser.</p>
+<ul>
+<li><strong>Web builds:</strong> nothing to do. When you build for Web,
+the kit puts the Offline Transport on each scene’s NetworkManager in the
+build (your scene files do not change). The menu then shows
+<strong>Play</strong> instead of host and join. Browsers cannot open the
+sockets that Tugboat uses, so this is what makes the demos run on a web
+page.</li>
+<li><strong>Single player on other platforms:</strong> add <strong>Co-op
+Sim Kit → Offline Transport</strong> to the NetworkManager GameObject
+and select it as the TransportManager’s <strong>Transport</strong>.
+Hosting works as usual; joining is turned off
+(<code>CoopNetwork.IsOffline</code> is true).</li>
+<li><strong>Online play in a browser</strong> needs a WebSocket
+transport (for example Bayou) and a server that is not a browser. The
+Web build step leaves any transport that is not Tugboat as it is.</li>
+<li>If you build for Web without switching the editor to Web first, copy
+FishNet’s scripting defines (<code>FISHNET;FISHNET_V4</code>) to the Web
+platform in Player Settings, or switch platform once so FishNet adds
+them.</li>
+</ul>
 <h3 id="rebuild-the-demo-scenes">9.10 Rebuild the demo scenes</h3>
 <p><strong>Tools → Co-op Sim Kit → Build Store Demo / Build Restaurant
 Demo</strong> rebuilds the scene, prefabs, materials, items and recipes
@@ -1540,7 +1569,9 @@ pick in the main and pause menus, checked by the host. Polish: particle
 effects (coins, confetti, puff, smoke, dust, stove steam) made from code
 with the <code>CoopFx</code> API; a kit-made background music loop;
 warmer demo lighting and a URP post-processing look; HUD icons and a
-five-star rating; staff use different characters from the roster.</p>
+five-star rating; staff use different characters from the roster.
+Offline Transport: single player with no sockets; Web (WebGL) builds use
+it automatically and the menu shows “Play”.</p>
 <p><strong>1.0.0</strong> — First release. Shared core, Store demo,
 Restaurant demo, demo builders, saving, docs.</p></main></div>
 </body></html>
