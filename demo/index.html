@@ -57,24 +57,38 @@ button{font-family:Poppins,sans-serif;font-weight:600;border:2px solid var(--ink
     }
   }, true);
 </script>
-<script src="Build/WebDemo.loader.js"></script>
+<script src="Build/WebDemo.loader.js?v=20261206b"></script>
 <script>
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById('mobile').style.display = 'block';
   var bar = document.querySelector('#progress div');
+  var v = '20261206b';   // change on every new build, so browsers never mix old and new files
+  function showError(text) {
+    var box = document.getElementById('loading');
+    box.style.display = 'flex';
+    box.innerHTML = '<div style="max-width:560px;text-align:center">Something went wrong: ' + text +
+      '<br><br>Please reload the page. If it keeps happening, tell me on the support page.</div>';
+  }
   createUnityInstance(document.querySelector('#unity-canvas'), {
-    dataUrl: 'Build/WebDemo.data.unityweb',
-    frameworkUrl: 'Build/WebDemo.framework.js.unityweb',
-    codeUrl: 'Build/WebDemo.wasm.unityweb',
+    dataUrl: 'Build/WebDemo.data.unityweb?v=' + v,
+    frameworkUrl: 'Build/WebDemo.framework.js.unityweb?v=' + v,
+    codeUrl: 'Build/WebDemo.wasm.unityweb?v=' + v,
     streamingAssetsUrl: 'StreamingAssets',
     companyName: 'Waleed Abujdai',
     productName: 'Co-op Sim Kit Demo',
     productVersion: '2.0.0',
-    autoSyncPersistentDataPath: true
+    autoSyncPersistentDataPath: true,
+    // Show problems on the page instead of a browser pop-up. The browser refusing to grab the mouse
+    // right after Esc is harmless (the next click grabs it), so it is ignored.
+    errorHandler: function (message) {
+      if (/pointer lock/i.test(String(message))) return true;
+      showError(String(message).split('\n')[0]);
+      return true;
+    }
   }, function (p) { bar.style.width = Math.round(p * 100) + '%'; }).then(function (unity) {
     document.getElementById('loading').style.display = 'none';
     document.getElementById('fs').onclick = function () { unity.SetFullscreen(1); };
   }).catch(function (message) {
-    document.getElementById('loading').innerHTML = '<div>Could not start the demo: ' + message + '</div>';
+    showError(message);
   });
 </script>
 </body>
