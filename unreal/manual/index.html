@@ -404,6 +404,12 @@ NULL online subsystem; allow the editor or game through the firewall, or
 join by IP (port 7777). For internet play, set an online subsystem
 (Steam, EOS) in <em>Project Settings &gt; Plugins &gt; Co-op Sim
 Kit</em> and set it up as its documentation says.</li>
+<li><strong>The demo maps look blue or flat</strong>: they are lit for
+Lumen, the default in new UE5 projects made from Epic's templates. If
+your project has Lumen off, set <em>Project Settings &gt; Rendering &gt;
+Global Illumination</em> and <em>Reflections</em> to
+<strong>Lumen</strong>, turn on <em>Generate Mesh Distance Fields</em>,
+and restart the editor.</li>
 <li><strong>Characters do not animate</strong>: every character skeleton
 must list the animation skeleton under <em>Compatible Skeletons</em>
 (<code>CSK.ImportArt</code> does this for the included KayKit
